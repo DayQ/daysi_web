@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sitio web de ciberseguridad de Daysi M. Quispe Guarachi.">
+  <title>Daysi M. Quispe Guarachi | Ciberseguridad</title>
+
+  <style>
+    :root {
+      --fondo: #020617;
+      --azul: #0ea5e9;
+      --celeste: #38bdf8;
+      --verde: #22c55e;
+      --texto: #e2e8f0;
+      --texto-suave: #94a3b8;
+      --tarjeta: rgba(15, 23, 42, 0.68);
+      --borde: rgba(56, 189, 248, 0.22);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, .18), transparent 28%),
+        radial-gradient(circle at 80% 30%, rgba(34, 197, 94, .12), transparent 24%),
+        linear-gradient(-45deg, #020617, #071426, #0b1f35, #020617);
+      background-size: 300% 300%;
+      animation: fondoDinamico 14s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes fondoDinamico {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .20;
+      background-image:
+        linear-gradient(rgba(56,189,248,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.12) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .particulas {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particula {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, .22);
+      box-shadow: 0 0 25px rgba(56, 189, 248, .45);
+      animation: flotar 10s ease-in-out infinite;
+    }
+
+    .particula:nth-child(1) {
+      width: 160px;
+      height: 160px;
+      top: 12%;
+      left: 4%;
+    }
+
+    .particula:nth-child(2) {
+      width: 90px;
+      height: 90px;
+      right: 8%;
+      top: 20%;
+      animation-delay: -3s;
+    }
+
+    .particula:nth-child(3) {
+      width: 210px;
+      height: 210px;
+      right: 15%;
+      bottom: -70px;
+      animation-delay: -6s;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-28px) scale(1.05); }
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      width: min(1180px, 92%);
+      margin: auto;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--texto);
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .logo-icono {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--azul), var(--verde));
+      color: #00111d;
+      font-size: 1.45rem;
+      box-shadow: 0 0 28px rgba(14, 165, 233, .35);
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: var(--texto-suave);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color .25s ease;
+    }
+
+    nav a:hover {
+      color: var(--celeste);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      width: min(1180px, 92%);
+      min-height: calc(100vh - 100px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 70px;
+      padding: 50px 0 90px;
+    }
+
+    .etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 9px 15px;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      background: rgba(14, 165, 233, .08);
+      color: var(--celeste);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 25px;
+      font-size: clamp(3rem, 6.4vw, 6rem);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--celeste);
+      text-shadow: 0 0 30px rgba(56,189,248,.20);
+    }
+
+    .descripcion {
+      max-width: 650px;
+      margin-bottom: 34px;
+      color: var(--texto-suave);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .boton {
+      min-height: 52px;
+      padding: 0 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .boton-principal {
+      color: #00111d;
+      background: linear-gradient(135deg, var(--celeste), var(--verde));
+      box-shadow: 0 14px 35px rgba(14,165,233,.25);
+    }
+
+    .boton-secundario {
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      background: rgba(15, 23, 42, .5);
+    }
+
+    .boton:hover {
+      transform: translateY(-4px);
+    }
+
+    .panel {
+      position: relative;
+      min-height: 490px;
+      padding: 38px;
+      border: 1px solid var(--borde);
+      border-radius: 30px;
+      background: var(--tarjeta);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 25px 75px rgba(0,0,0,.38);
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(56,189,248,.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    .panel-superior {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+
+    .estado {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .estado::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--verde);
+      box-shadow: 0 0 16px var(--verde);
+      animation: parpadeo 1.6s infinite;
+    }
+
+    @keyframes parpadeo {
+      50% { opacity: .35; }
+    }
+
+    .escudo {
+      position: relative;
+      z-index: 2;
+      width: 180px;
+      height: 180px;
+      margin: 45px auto 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 38% 38% 48% 48%;
+      background: linear-gradient(145deg, rgba(14,165,233,.22), rgba(34,197,94,.12));
+      border: 1px solid rgba(56,189,248,.35);
+      color: var(--celeste);
+      font-size: 5.8rem;
+      box-shadow:
+        inset 0 0 35px rgba(56,189,248,.10),
+        0 0 45px rgba(14,165,233,.18);
+      animation: pulso 4s ease-in-out infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .datos {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 13px;
+    }
+
+    .dato {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 1px solid rgba(148,163,184,.12);
+      border-radius: 12px;
+      background: rgba(2,6,23,.35);
+      color: var(--texto-suave);
+    }
+
+    .dato strong {
+      color: var(--texto);
+    }
+
+    .servicios {
+      width: min(1180px, 92%);
+      margin: auto;
+      padding: 45px 0 100px;
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .titulo-seccion h2 {
+      margin-bottom: 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .titulo-seccion p {
+      color: var(--texto-suave);
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .tarjeta {
+      padding: 30px;
+      border: 1px solid var(--borde);
+      border-radius: 23px;
+      background: rgba(15,23,42,.58);
+      backdrop-filter: blur(13px);
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56,189,248,.58);
+    }
+
+    .tarjeta-icono {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(14,165,233,.20), rgba(34,197,94,.18));
+      color: var(--celeste);
+      font-size: 1.5rem;
+      border: 1px solid var(--borde);
+    }
+
+    .tarjeta h3 {
+      margin-bottom: 11px;
+      font-size: 1.3rem;
+    }
+
+    .tarjeta p {
+      color: var(--texto-suave);
+      line-height: 1.65;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 26px 5%;
+      text-align: center;
+      border-top: 1px solid rgba(148,163,184,.12);
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .rejilla {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .logo {
+        font-size: .9rem;
+      }
+
+      h1 {
+        font-size: 3rem;
+        letter-spacing: -2px;
+      }
+
+      .acciones {
+        flex-direction: column;
+      }
+
+      .boton {
+        width: 100%;
+      }
+
+      .panel {
+        padding: 25px;
+        min-height: 440px;
+      }
+
+      .escudo {
+        width: 145px;
+        height: 145px;
+        font-size: 4.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particulas" aria-hidden="true">
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+  </div>
+
+  <header>
+    <a href="#" class="logo">
+      <span class="logo-icono">🛡</span>
+      <span>Daysi M. Quispe Guarachi – Ciberseguridad</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Seguridad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <div class="etiqueta">● Protección digital activa</div>
+
+        <h1>
+          Daysi M. Quispe Guarachi
+          <span>Ciberseguridad</span>
+        </h1>
+
+        <p class="descripcion">
+          Espacio orientado a la protección de la información, prevención de
+          amenazas digitales, seguridad de redes y promoción de buenas prácticas
+          para el uso seguro de la tecnología.
+        </p>
+
+        <div class="acciones">
+          <a href="#servicios" class="boton boton-principal">Explorar seguridad</a>
+          <a href="#contacto" class="boton boton-secundario">Más información</a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Panel de seguridad">
+        <div class="panel-superior">
+          <strong>Centro de Seguridad</strong>
+          <span class="estado">Sistema protegido</span>
+        </div>
+
+        <div class="escudo" aria-hidden="true">🔒</div>
+
+        <div class="datos">
+          <div class="dato">
+            <span>Protección de datos</span>
+            <strong>Activa</strong>
+          </div>
+
+          <div class="dato">
+            <span>Monitoreo de red</span>
+            <strong>24/7</strong>
+          </div>
+
+          <div class="dato">
+            <span>Nivel de seguridad</span>
+            <strong>Alto</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="servicios" id="servicios">
+      <div class="titulo-seccion">
+        <h2>Áreas de ciberseguridad</h2>
+        <p>Protección, prevención y respuesta frente a amenazas digitales.</p>
+      </div>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-icono">🔐</div>
+          <h3>Seguridad de la información</h3>
+          <p>
+            Protección de datos importantes mediante controles de acceso,
+            cifrado, respaldo y políticas de seguridad.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-icono">🌐</div>
+          <h3>Seguridad de redes</h3>
+          <p>
+            Prevención de accesos no autorizados, ataques informáticos y
+            vulnerabilidades en redes y dispositivos.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-icono">⚠</div>
+          <h3>Gestión de riesgos</h3>
+          <p>
+            Identificación de amenazas, evaluación de vulnerabilidades y
+            aplicación de medidas para reducir riesgos tecnológicos.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <p>© 2026 Daysi M. Quispe Guarachi · Ciberseguridad y protección digital.</p>
+  </footer>
+</body>
+</html>
